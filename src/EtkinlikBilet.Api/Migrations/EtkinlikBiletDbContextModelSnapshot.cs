@@ -132,14 +132,25 @@ namespace EtkinlikBilet.Api.Migrations
                     b.Property<DateTimeOffset>("Baslangic")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<DateTimeOffset>("Bitis")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("Durum")
+                        .HasColumnType("int");
+
                     b.Property<int>("SalonId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("SalonId");
+                    b.HasIndex("SalonId", "Baslangic");
 
-                    b.ToTable("Etkinlik");
+                    b.ToTable("Etkinlik", t =>
+                        {
+                            t.HasCheckConstraint("CK_Etkinlik_Durum", "[Durum] IN (0,1,2)");
+
+                            t.HasCheckConstraint("CK_Etkinlik_Sure", "[Bitis] > [Baslangic]");
+                        });
                 });
 
             modelBuilder.Entity("EtkinlikBilet.Api.Models.EtkinlikBolumu", b =>

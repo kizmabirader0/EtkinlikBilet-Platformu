@@ -29,6 +29,9 @@ public class EtkinlikBiletDbContext(DbContextOptions<EtkinlikBiletDbContext> opt
         koltuk.HasOne<Bolum>().WithMany().HasForeignKey(x => x.BolumId);
         koltuk.HasIndex(x => new { x.BolumId, x.Sira, x.Numara }).IsUnique();
         var etkinlik = m.Entity<Etkinlik>();
+        etkinlik.ToTable(t => t.HasCheckConstraint("CK_Etkinlik_Durum", "[Durum] IN (0,1,2)"));
+        etkinlik.HasIndex(x => new { x.SalonId, x.Baslangic });
+        etkinlik.ToTable(t => t.HasCheckConstraint("CK_Etkinlik_Sure", "[Bitis] > [Baslangic]"));
         etkinlik.Property(x => x.Ad).HasMaxLength(200);
         etkinlik.HasOne<Salon>().WithMany().HasForeignKey(x => x.SalonId);
 
@@ -83,3 +86,4 @@ public class EtkinlikBiletDbContext(DbContextOptions<EtkinlikBiletDbContext> opt
         }
     }
 }
+

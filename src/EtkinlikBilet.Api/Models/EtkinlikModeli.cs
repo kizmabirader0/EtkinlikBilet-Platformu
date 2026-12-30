@@ -1,5 +1,6 @@
 namespace EtkinlikBilet.Api.Models;
 
+public enum SatisDurumu { Taslak = 0, Acik = 1, Kapali = 2 }
 public enum BolumTuru { Oturmali = 1, Ayakta = 2 }
 
 public sealed class Bolum
@@ -24,7 +25,9 @@ public sealed class Etkinlik
     public int Id { get; set; }
     public int SalonId { get; set; }
     public string Ad { get; set; } = "";
+    public SatisDurumu Durum { get; set; } = SatisDurumu.Taslak;
     public DateTimeOffset Baslangic { get; set; }
+    public DateTimeOffset Bitis { get; set; }
 }
 
 public sealed class EtkinlikBolumu
@@ -50,3 +53,4 @@ public sealed class EtkinlikKoltugu
     public int? AktifRezervasyonId { get; set; }
     public byte[] Surum { get; set; } = [];
 }
+

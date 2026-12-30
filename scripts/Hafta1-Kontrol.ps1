@@ -51,3 +51,4 @@ if ($YoneticiAdi) {
     $null = Kontrol 'Yönetici erişimi' 200 '/api/yonetim/durum' $oturum
 }
 
+
